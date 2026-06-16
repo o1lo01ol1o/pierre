@@ -8,6 +8,7 @@ import {
   ResolvedLanguages,
   ResolvingLanguages,
 } from './constants';
+import { getBuiltInCustomLanguage } from './getBuiltInCustomLanguage';
 
 export async function resolveLanguage(
   lang: Exclude<SupportedLanguages, 'text' | 'ansi'>
@@ -26,7 +27,8 @@ export async function resolveLanguage(
   }
 
   try {
-    let loader = RegisteredCustomLanguages.get(lang);
+    let loader =
+      RegisteredCustomLanguages.get(lang) ?? getBuiltInCustomLanguage(lang);
     if (
       loader == null &&
       Object.prototype.hasOwnProperty.call(bundledLanguages, lang)

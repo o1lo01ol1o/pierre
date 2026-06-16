@@ -10,6 +10,7 @@ export const EXTENSION_TO_FILE_FORMAT: ExtensionFormatMap = {
   abap: 'abap',
   as: 'actionscript-3',
   ada: 'ada',
+  agda: 'agda',
   adb: 'ada',
   ads: 'ada',
   adoc: 'asciidoc',

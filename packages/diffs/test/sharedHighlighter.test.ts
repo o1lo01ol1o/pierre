@@ -31,6 +31,32 @@ describe('shared highlighter cache lifecycle', () => {
   // The differing preferredHighlighter values are smoke inputs that exercise
   // both engine creation paths; instance identity cannot tell the engines
   // apart, so this test only verifies the dispose-then-recreate contract.
+  test('loads the bundled Agda TextMate grammar', async () => {
+    const highlighter = await getSharedHighlighter({
+      themes: ['pierre-dark'],
+      langs: ['agda'],
+      preferredHighlighter: 'shiki-wasm',
+    });
+
+    const result = highlighter.codeToTokens(
+      'module Example where\n\ndata Nat : Set where\n  zero : Nat\n-- comment\n',
+      {
+        lang: 'agda',
+        theme: 'pierre-dark',
+      }
+    );
+    const coloredTokens = result.tokens
+      .flat()
+      .filter((token) => token.color != null);
+
+    expect(coloredTokens.map((token) => token.content)).toContain('module');
+    expect(coloredTokens.map((token) => token.content)).toContain('data');
+    expect(coloredTokens.map((token) => token.content)).toContain('Set');
+    expect(new Set(coloredTokens.map((token) => token.color)).size).toBeGreaterThan(
+      1
+    );
+  });
+
   test('disposeHighlighter clears the cache so the next getSharedHighlighter creates a fresh instance', async () => {
     const jsHighlighter = await getSharedHighlighter({
       themes: ['pierre-dark'],
